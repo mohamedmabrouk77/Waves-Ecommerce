@@ -1,0 +1,57 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\78cf73c8-13c0-4d17-b4e0-147ed913a5af.jpg",
+      "PackagePath": "staticwebassets\\images\\78cf73c8-13c0-4d17-b4e0-147ed913a5af.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\86a70f76-ea69-42bd-91ce-11f0ae9e9126.PNG",
+      "PackagePath": "staticwebassets\\images\\86a70f76-ea69-42bd-91ce-11f0ae9e9126.PNG"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\a43e6ea9-ea95-46ad-abb4-0b531855890a.jpg",
+      "PackagePath": "staticwebassets\\images\\a43e6ea9-ea95-46ad-abb4-0b531855890a.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\a7415394-d3cc-4aac-a7ca-e2e5f075668b.jpg",
+      "PackagePath": "staticwebassets\\images\\a7415394-d3cc-4aac-a7ca-e2e5f075668b.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\a8558955-1b68-4f22-8419-3770e7cd4c79.PNG",
+      "PackagePath": "staticwebassets\\images\\a8558955-1b68-4f22-8419-3770e7cd4c79.PNG"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\bd3be9c8-2704-4d48-a987-92cc7a4ca02b.jpg",
+      "PackagePath": "staticwebassets\\images\\bd3be9c8-2704-4d48-a987-92cc7a4ca02b.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\c5c5471b-05ac-4b5a-ad94-41904cddf53b.PNG",
+      "PackagePath": "staticwebassets\\images\\c5c5471b-05ac-4b5a-ad94-41904cddf53b.PNG"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\e11dacc5-8c3b-4ab9-91bf-5ca01550ceb7.jpg",
+      "PackagePath": "staticwebassets\\images\\e11dacc5-8c3b-4ab9-91bf-5ca01550ceb7.jpg"
+    },
+    {
+      "Id": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\images\\ece244fa-965e-40c6-96ff-20002093531b.PNG",
+      "PackagePath": "staticwebassets\\images\\ece244fa-965e-40c6-96ff-20002093531b.PNG"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.waves_project.props",
+      "PackagePath": "build\\waves_project.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.waves_project.props",
+      "PackagePath": "buildMultiTargeting\\waves_project.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.waves_project.props",
+      "PackagePath": "buildTransitive\\waves_project.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.waves_project.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
