@@ -1,4 +1,5 @@
 ﻿using waves_project.AppDbContext;
+using waves_project.Dtos.UsersDto;
 using waves_project.Models;
 using waves_project.Services.AuthRepository;
 
@@ -40,6 +41,20 @@ public class AuthRepository : IAuthRepository
             return null;
 
         return user;
+    }
+
+    public List<GetUsers> GetAllUsers()
+    {
+        var result = _context.Users.Select(x => new GetUsers
+        {
+            Id = x.Id,
+            FullName = x.FullName,
+            Email = x.Email,    
+            Phone = x.Phone,
+            Address = x.Address
+        }).ToList();
+
+        return result;
     }
 
     private string CreatePasswordHash(string password)

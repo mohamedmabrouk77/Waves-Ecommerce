@@ -18,7 +18,7 @@ namespace waves_project.Controllers
             _orderRepo = repo;
         }
 
-        [HttpPost]
+        [HttpPost("addorder")]
         public async Task<IActionResult> CreateOrder(AddOrderDto dto)
         {
             try
@@ -36,7 +36,7 @@ namespace waves_project.Controllers
         }
 
 
-        [HttpGet("{id}")]
+        [HttpGet("getorderby{id}")]
         public async Task<IActionResult> GetOrder(int id)
         {
             var order = await _orderRepo.GetOrderByIdAsync(id);
@@ -51,7 +51,7 @@ namespace waves_project.Controllers
         }
 
         // New endpoint: Get all orders
-        [HttpGet]
+        [HttpGet("GetallOrder")]
         public async Task<IActionResult> GetAllOrders()
         {
             var orders = await _orderRepo.GetAllOrdersAsync();
@@ -59,11 +59,11 @@ namespace waves_project.Controllers
         }
 
         // New endpoint: Update order by id
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateOrder(Order dto)
+        [HttpPut("updateorderby{id}")]
+        public async Task<IActionResult> UpdateOrder(int id,UpdateOrderDto dto)
         {
 
-            var result = await _orderRepo.UpdateOrderAsync(dto);
+            var result = await _orderRepo.UpdateOrderAsync(id,dto);
             if (!result)
                 return NotFound();
 
@@ -74,7 +74,7 @@ namespace waves_project.Controllers
         }
 
         // New endpoint: Delete order by id
-        [HttpDelete("{id}")]
+        [HttpDelete("deleteorderby{id}")]
         public async Task<IActionResult> DeleteOrder(int id)
         {
             var result = await _orderRepo.DeleteOrderAsync(id);

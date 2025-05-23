@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("waves_project")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fab6eb2f96fa322c1ed650cf1162266f5f0f62c2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+922e4a8edcbb2d8b71f64bc16a2fd4c6750cf1e1")]
 [assembly: System.Reflection.AssemblyProductAttribute("waves_project")]
 [assembly: System.Reflection.AssemblyTitleAttribute("waves_project")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

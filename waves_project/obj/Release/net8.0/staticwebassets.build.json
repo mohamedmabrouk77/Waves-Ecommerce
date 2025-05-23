@@ -1,0 +1,19 @@
+{
+  "Version": 1,
+  "Hash": "8PBr0UQVavT9AVmDjvOCWTTKVyGsOlhd/s1setZDOWE=",
+  "Source": "waves_project",
+  "BasePath": "_content/waves_project",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "waves_project\\wwwroot",
+      "Source": "waves_project",
+      "ContentRoot": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\wwwroot\\",
+      "BasePath": "_content/waves_project",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": []
+}

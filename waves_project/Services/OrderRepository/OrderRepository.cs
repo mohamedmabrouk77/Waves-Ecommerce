@@ -28,7 +28,7 @@ namespace waves_project.Services.OrderRepository
                 Price = dto.Price,
                 TotalAmount = dto.TotalAmount,
                 Address = dto.Address,
-                PhoneNumber = dto.PhoneNumber, // ➕ Add this
+                PhoneNumber = dto.PhoneNumber,
                 UserId = dto.UserId,
                 Status = dto.Status,
                 OrderItems = dto.Items.Select(i => new OrderItem
@@ -37,7 +37,11 @@ namespace waves_project.Services.OrderRepository
                     Quantity = i.Quantity,
                     Price = i.Price,
                     SelectedColor = i.SelectedColor,
-                    SelectedSize = i.SelectedSize
+
+                    SelectedSizes = i.SelectedSizes.Select(size => new OrderItemSize
+                    {
+                        Size = size
+                    }).ToList()
                 }).ToList()
             };
 
@@ -60,11 +64,12 @@ namespace waves_project.Services.OrderRepository
                         Quantity = x.Quantity,
                         ProductId = x.ProductId,
                         SelectedColor = x.SelectedColor,
-                        SelectedSize = x.SelectedSize,
+                        SelectedSizes = x.SelectedSizes.Select(s => s.Size).ToList()
                     }).ToList(),
                 })
                 .FirstOrDefaultAsync();
         }
+
 
         public async Task<IEnumerable<OrderWithUserDto>> GetOrdersByUserAsync(int userId)
         {
@@ -72,6 +77,7 @@ namespace waves_project.Services.OrderRepository
                 .Where(o => o.UserId == userId)
                 .Include(o => o.User)
                 .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.SelectedSizes) 
                 .Select(o => new OrderWithUserDto
                 {
                     OrderId = o.Id,
@@ -85,18 +91,19 @@ namespace waves_project.Services.OrderRepository
                         Quantity = oi.Quantity,
                         Price = oi.Price,
                         SelectedColor = oi.SelectedColor,
-                        SelectedSize = oi.SelectedSize
+                        SelectedSizes = oi.SelectedSizes.Select(s => s.Size).ToList()
                     }).ToList()
                 })
                 .ToListAsync();
         }
 
-        // New method: Get all orders
+
         public async Task<IEnumerable<OrderWithUserDto>> GetAllOrdersAsync()
         {
             return await _context.Orders
                 .Include(o => o.User)
                 .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.SelectedSizes) 
                 .Select(o => new OrderWithUserDto
                 {
                     OrderId = o.Id,
@@ -104,43 +111,65 @@ namespace waves_project.Services.OrderRepository
                     CreatedAt = o.OrderDate,
                     UserFullName = o.User.FullName,
                     UserEmail = o.User.Email,
+                    OrderName = o.OrderName,
+                    Phone = o.PhoneNumber,
+                    Address = o.Address,
+                    Status = o.Status,
                     Items = o.OrderItems.Select(oi => new OrderItemDto
                     {
                         ProductId = oi.ProductId,
                         Quantity = oi.Quantity,
                         Price = oi.Price,
                         SelectedColor = oi.SelectedColor,
-                        SelectedSize = oi.SelectedSize
+                        SelectedSizes = oi.SelectedSizes.Select(s => s.Size).ToList()
                     }).ToList()
                 })
                 .ToListAsync();
         }
 
-        // New method: Update an existing order
-        public async Task<bool> UpdateOrderAsync(Order updatedOrder)
+
+
+        public async Task<bool> UpdateOrderAsync(int id, UpdateOrderDto updatedOrder)
         {
             var existingOrder = await _context.Orders
                 .Include(o => o.OrderItems)
-                .FirstOrDefaultAsync(o => o.Id == updatedOrder.Id);
+                    .ThenInclude(oi => oi.SelectedSizes) 
+                .FirstOrDefaultAsync(o => o.Id == id);
 
             if (existingOrder == null)
                 return false;
 
-            // Update order properties
+            existingOrder.OrderName = updatedOrder.OrderName;
             existingOrder.TotalAmount = updatedOrder.TotalAmount;
             existingOrder.OrderDate = updatedOrder.OrderDate;
             existingOrder.UserId = updatedOrder.UserId;
 
-            // Update order items - simple approach: remove all old items and add new ones
+
+            foreach (var item in existingOrder.OrderItems)
+            {
+                _context.OrderItemSizes.RemoveRange(item.SelectedSizes);
+            }
             _context.OrderItems.RemoveRange(existingOrder.OrderItems);
 
-            existingOrder.OrderItems = updatedOrder.OrderItems;
+            var newOrderItems = updatedOrder.Items.Select(x => new OrderItem
+            {
+                Price = x.Price,
+                ProductId = x.ProductId,
+                Quantity = x.Quantity,
+                SelectedColor = x.SelectedColor,
+                SelectedSizes = x.SelectedSizes.Select(size => new OrderItemSize
+                {
+                    Size = size
+                }).ToList(),
+                OrderId = existingOrder.Id
+            }).ToList();
+
+            existingOrder.OrderItems = newOrderItems;
 
             await _context.SaveChangesAsync();
             return true;
         }
 
-        // New method: Delete an order by Id
         public async Task<bool> DeleteOrderAsync(int orderId)
         {
             var order = await _context.Orders

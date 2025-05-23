@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using waves_project.Dtos.UsersDto;
 using waves_project.JwtServices;
+using waves_project.Models;
 using waves_project.Services.AuthRepository;
 
 namespace waves_project.Controllers
@@ -55,6 +56,13 @@ namespace waves_project.Controllers
                 Message = "Login successfully.",
                 Token = token
             });
+        }
+
+        [HttpGet("getallusers")]
+        public ActionResult<List<User>> GetAllUsers()
+        {
+            var users = _authRepo.GetAllUsers();
+            return Ok(users);
         }
 
         private bool IsValidPhoneNumber(string phone)

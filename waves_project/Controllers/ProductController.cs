@@ -17,14 +17,14 @@ namespace waves_project.Controllers
             _productRepo = repo;
         }
 
-        [HttpGet]
+        [HttpGet("getallproduct")]
         public async Task<IActionResult> GetAll()
         {
             var productsDto = await _productRepo.GetAllAsync();
             return Ok(productsDto);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("getproductby{id}")]
         public async Task<IActionResult> Get(int id)
         {
             var productDto = await _productRepo.GetByIdAsync(id);
@@ -33,7 +33,7 @@ namespace waves_project.Controllers
             return Ok(productDto);
         }
 
-        [HttpPost]
+        [HttpPost("addproduct")]
         public async Task<IActionResult> Create(ProductDto dto)
         {
 
@@ -46,7 +46,7 @@ namespace waves_project.Controllers
             });
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("updateproduct{id}")]
         public async Task<IActionResult> Update(int id,ProductDto dto)
         {
 
@@ -57,7 +57,7 @@ namespace waves_project.Controllers
             });
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("deleteproduct{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             await _productRepo.DeleteAsync(id);

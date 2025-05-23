@@ -17,7 +17,7 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 });
 
 // Add services to the container
-var connect = builder.Configuration.GetConnectionString("myconnection");
+var connect = builder.Configuration.GetConnectionString("back");
 builder.Services.AddDbContext<dbcontext>(options => options.UseSqlServer(connect));
 
 builder.Services.AddScoped<IAuthRepository, AuthRepository>();
@@ -77,6 +77,7 @@ app.UseStaticFiles(new StaticFileOptions
 });
 
 app.UseHttpsRedirection();
+app.UseCors("AllowAll");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();

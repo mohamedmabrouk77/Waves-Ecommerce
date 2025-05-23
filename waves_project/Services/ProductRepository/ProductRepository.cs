@@ -18,11 +18,14 @@ namespace waves_project.Services.ProductRepository
         public async Task<IEnumerable<AddProductDto>> GetAllAsync()
         {
             return await _context.Products
+                .Include(p => p.Sizes)
+                .Include(p => p.OrderItems)
+                .ThenInclude(oi => oi.SelectedSizes)
                 .Select(p => new AddProductDto
                 {
                     Id = p.Id,
                     Name = p.Name,
-                    Size = p.Size,
+                    Sizes = p.Sizes.Select(s => s.Size).ToList(),
                     Color = p.Color,
                     Price = p.Price,
                     Category = p.Category,
@@ -31,22 +34,26 @@ namespace waves_project.Services.ProductRepository
                     Image2 = p.Image2,
                     Image3 = p.Image3,
                     StatusProduct = p.StatusProduct,
+
                     OrderItemsDto = p.OrderItems.Select(x => new OrderItemDto
                     {
                         Price = x.Price,
                         ProductId = x.ProductId,
                         Quantity = x.Quantity,
                         SelectedColor = x.SelectedColor,
-                        SelectedSize = x.SelectedSize
-                    }).ToList(),
+                        SelectedSizes = x.SelectedSizes.Select(s => s.Size).ToList()
+                    }).ToList()
                 })
                 .ToListAsync();
         }
 
+
         public async Task<AddProductDto?> GetByIdAsync(int id)
         {
             var product = await _context.Products
-                .Include(p => p.OrderItems) // include related order items
+                .Include(p => p.OrderItems)
+                .ThenInclude(oi => oi.SelectedSizes)
+                .Include(p => p.Sizes)
                 .FirstOrDefaultAsync(p => p.Id == id);
 
             if (product == null) return null;
@@ -55,7 +62,7 @@ namespace waves_project.Services.ProductRepository
             {
                 Id = product.Id,
                 Name = product.Name,
-                Size = product.Size,
+                Sizes = product.Sizes.Select(s => s.Size).ToList(),
                 Color = product.Color,
                 Price = product.Price,
                 Category = product.Category,
@@ -65,26 +72,30 @@ namespace waves_project.Services.ProductRepository
                 Image3 = product.Image3,
                 StatusProduct = product.StatusProduct,
 
-                OrderItemsDto = product.OrderItems?.Select(x => new OrderItemDto
+                OrderItemsDto = product.OrderItems.Select(x => new OrderItemDto
                 {
                     Price = x.Price,
                     ProductId = x.ProductId,
                     Quantity = x.Quantity,
                     SelectedColor = x.SelectedColor,
-                    SelectedSize = x.SelectedSize
-                }).ToList() ?? new List<OrderItemDto>()
+                    SelectedSizes = x.SelectedSizes.Select(s => s.Size).ToList() 
+                }).ToList()
             };
         }
 
+
         public async Task AddAsync(ProductDto dto)
         {
-            if (dto.Price < 0)
+            if (dto.Price <= 0)
                 throw new ArgumentException("Price must be zero or greater.");
+
+            if(dto.Quantity == 0)
+                throw new ArgumentException("Quantity must be zero or greater.");
+
 
             var product = new Product
             {
                 Name = dto.Name,
-                Size = dto.Size,
                 Color = dto.Color,
                 Price = dto.Price,
                 Category = dto.Category,
@@ -92,7 +103,8 @@ namespace waves_project.Services.ProductRepository
                 Image1 = dto.Image1,
                 Image2 = dto.Image2,
                 Image3 = dto.Image3,
-                StatusProduct = dto.Quantity > 0 ? "Available" : "Out of Stock"
+                StatusProduct = dto.Quantity > 0 ? "Available" : "Out of Stock",
+                Sizes = dto.Sizes.Select(size => new ProductSize { Size = size }).ToList()
             };
 
             _context.Products.Add(product);
@@ -101,15 +113,20 @@ namespace waves_project.Services.ProductRepository
 
         public async Task UpdateAsync(int id, ProductDto dto)
         {
-            var product = await _context.Products.FirstOrDefaultAsync(x => x.Id == id);
+            var product = await _context.Products
+                .Include(p => p.Sizes)
+                .FirstOrDefaultAsync(x => x.Id == id);
+
             if (product == null)
                 throw new KeyNotFoundException("Product not found.");
 
-            if (dto.Price < 0)
+            if (dto.Price <= 0)
                 throw new ArgumentException("Price must be zero or greater.");
 
+            if (dto.Quantity == 0)
+                throw new ArgumentException("Quantity must be zero or greater.");
+
             product.Name = dto.Name;
-            product.Size = dto.Size;
             product.Color = dto.Color;
             product.Price = dto.Price;
             product.Category = dto.Category;
@@ -119,7 +136,15 @@ namespace waves_project.Services.ProductRepository
             product.Image3 = dto.Image3;
             product.StatusProduct = dto.Quantity > 0 ? "Available" : "Out of Stock";
 
+            _context.ProductSizes.RemoveRange(product.Sizes);
+
+            product.Sizes = dto.Sizes.Select(s => new ProductSize
+            {
+                Size = s,
+            }).ToList();
+
             await _context.SaveChangesAsync();
+
         }
 
         public async Task DeleteAsync(int id)

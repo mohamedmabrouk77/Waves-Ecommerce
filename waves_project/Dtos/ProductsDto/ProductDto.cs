@@ -3,7 +3,7 @@
     public class ProductDto
     {
         public string Name { get; set; }
-        public string Size { get; set; }
+        public List<string> Sizes { get; set; } = new();
         public string Color { get; set; }
         public decimal Price { get; set; }
         public string Category { get; set; }
