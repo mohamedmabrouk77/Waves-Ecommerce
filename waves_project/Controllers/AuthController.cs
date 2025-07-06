@@ -23,37 +23,37 @@ namespace waves_project.Controllers
         public IActionResult Register(RegisterDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest("Invalid input.");
+                return BadRequest(new { message = "البيانات المدخلة غير صالحة." });
 
             if (_authRepo.UserExists(dto.Username))
-                return BadRequest("Username already exists.");
+                return BadRequest(new { message = "اسم المستخدم مستخدم من قبل." });
 
             if (!IsValidPhoneNumber(dto.PhoneNumber))
-                return BadRequest("Phone number must be exactly 11 digits and contain only numbers.");
+                return BadRequest(new { message = "رقم الهاتف يجب أن يتكون من 11 رقمًا ويحتوي على أرقام فقط." });
 
             var user = _authRepo.Register(dto.Username, dto.Password, dto.EmailAddress, dto.PhoneNumber, dto.Address);
 
             if (user == null)
-                return BadRequest("Registration failed. Please check your input.");
+                return BadRequest(new { message = "فشل في عملية التسجيل. تحقق من البيانات وحاول مرة أخرى." });
 
-            return Ok(new { message = "Registration successful." });
+            return Ok(new { message = "تم التسجيل بنجاح." });
         }
 
         [HttpPost("login")]
         public IActionResult Login(LoginDto dto)
         {
             if (!ModelState.IsValid)
-                return BadRequest("Invalid input.");
+                return BadRequest(new { message = "البيانات المدخلة غير صالحة." });
 
             var user = _authRepo.Login(dto.Email, dto.Password);
             if (user == null)
-                return Unauthorized("Invalid credentials.");
+                return Unauthorized(new { message = "البريد الإلكتروني أو كلمة المرور غير صحيحة." });
 
             var token = _jwtService.GenerateToken(user);
 
             return Ok(new AuthResponseDto
             {
-                Message = "Login successfully.",
+                Message = "تم تسجيل الدخول بنجاح.",
                 Token = token
             });
         }

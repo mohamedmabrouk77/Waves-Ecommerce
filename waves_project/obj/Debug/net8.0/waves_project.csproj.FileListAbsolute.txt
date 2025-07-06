@@ -340,3 +340,5 @@ C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Debug\net8.0\scope
 C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Debug\net8.0\waves_pr.1755BA3D.Up2Date
 C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Debug\net8.0\waves_project.genruntimeconfig.cache
 C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Debug\net8.0\ref\waves_project.dll
+C:\Users\Habib\Downloads\waves_project-main\waves_project\bin\Debug\net8.0\CloudinaryDotNet.dll
+C:\Users\Habib\Downloads\waves_project-main\waves_project\bin\Debug\net8.0\Newtonsoft.Json.dll

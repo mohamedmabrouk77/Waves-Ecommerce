@@ -12,7 +12,7 @@ using waves_project.AppDbContext;
 namespace waves_project.Migrations
 {
     [DbContext(typeof(dbcontext))]
-    [Migration("20250523044000_InitMigration")]
+    [Migration("20250703090627_InitMigration")]
     partial class InitMigration
     {
         /// <inheritdoc />
@@ -52,6 +52,23 @@ namespace waves_project.Migrations
                             Password = "admin",
                             UserName = "admin"
                         });
+                });
+
+            modelBuilder.Entity("waves_project.Models.Email", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("EmailAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Emails");
                 });
 
             modelBuilder.Entity("waves_project.Models.Order", b =>
@@ -164,19 +181,11 @@ namespace waves_project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Color")
+                    b.PrimitiveCollection<string>("Colors")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Image1")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Image2")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Image3")
+                    b.PrimitiveCollection<string>("Images")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -188,6 +197,9 @@ namespace waves_project.Migrations
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SoldCount")
                         .HasColumnType("int");
 
                     b.Property<string>("StatusProduct")

@@ -16,12 +16,25 @@ namespace waves_project.Controllers
         {
             _productRepo = repo;
         }
-
-        [HttpGet("getallproduct")]
-        public async Task<IActionResult> GetAll()
+        [HttpGet("getallproducts")]
+        public async Task<IActionResult> GetAllProducts()
         {
-            var productsDto = await _productRepo.GetAllAsync();
-            return Ok(productsDto);
+            var products = await _productRepo.GetAllProductsAsync();
+            if(products == null)
+            {
+                return NotFound();
+            }
+            else
+            {
+                return Ok(products);    
+            }
+        }
+
+        [HttpGet("getproductbycategory")]
+        public async Task<IActionResult> GetAll([FromQuery] string category)
+        {
+            var products = await _productRepo.GetAllAsync(category);
+            return Ok(products);
         }
 
         [HttpGet("getproductby{id}")]
@@ -34,7 +47,7 @@ namespace waves_project.Controllers
         }
 
         [HttpPost("addproduct")]
-        public async Task<IActionResult> Create(ProductDto dto)
+        public async Task<IActionResult> Create([FromForm]AddProductDto dto)
         {
 
             await _productRepo.AddAsync(dto);
@@ -46,17 +59,6 @@ namespace waves_project.Controllers
             });
         }
 
-        [HttpPut("updateproduct{id}")]
-        public async Task<IActionResult> Update(int id,ProductDto dto)
-        {
-
-            await _productRepo.UpdateAsync(id,dto);
-            return Ok(new
-            {
-                message = "Product Updated Successfully."
-            });
-        }
-
         [HttpDelete("deleteproduct{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -65,6 +67,48 @@ namespace waves_project.Controllers
             {
                 message = "Product Deleted Successfully."
             });
+        }
+
+
+        [HttpGet("top-selling")]
+        public async Task<IActionResult> GetTopSellingProducts([FromQuery] int count = 5)
+        {
+            var products = await _productRepo.GetTopSellingProductsAsync(count);
+            return Ok(products);
+        }
+
+        [HttpGet("last-products")]
+        public async Task<IActionResult> GetLastFiveProductsAsync()
+        {
+            var products = await _productRepo.GetLastFiveProductsAsync();
+            return Ok(products);
+        }
+
+
+        [HttpPut("updateproduct/{id}")]
+        public async Task<IActionResult> UpdateProduct(int id, [FromForm] UpdateProductDto updateProductDto)
+        {
+            if (id <= 0)
+                return BadRequest("Invalid Product ID.");
+
+            if (updateProductDto == null)
+                return BadRequest("Product data is required.");
+
+            if (string.IsNullOrWhiteSpace(updateProductDto.Name))
+                return BadRequest("Product name is required.");
+
+            if (updateProductDto.Price <= 0)
+                return BadRequest("Price must be greater than 0.");
+
+            if (updateProductDto.Quantity < 0)
+                return BadRequest("Quantity cannot be negative.");
+
+            var result = await _productRepo.UpdateProductAsync(id, updateProductDto);
+
+            if (!result)
+                return NotFound("Product not found or invalid data.");
+
+            return Ok("Product updated successfully.");
         }
     }
 }

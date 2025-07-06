@@ -169,3 +169,5 @@ C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Release\net8.0\ref
 C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Release\net8.0\waves_project.pdb
 C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Release\net8.0\waves_project.genruntimeconfig.cache
 C:\Users\Habib\Downloads\waves_project-main\waves_project\obj\Release\net8.0\ref\waves_project.dll
+C:\Users\Habib\Downloads\waves_project-main\waves_project\bin\Release\net8.0\CloudinaryDotNet.dll
+C:\Users\Habib\Downloads\waves_project-main\waves_project\bin\Release\net8.0\Newtonsoft.Json.dll

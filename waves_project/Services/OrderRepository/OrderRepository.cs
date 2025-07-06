@@ -21,6 +21,18 @@ namespace waves_project.Services.OrderRepository
             if (user == null)
                 throw new KeyNotFoundException("User not found.");
 
+            if (!decimal.TryParse(dto.Price.ToString(), out _))
+                throw new ArgumentException("لا يمكن إضافة حروف في السعر.");
+
+            if (!decimal.TryParse(dto.TotalAmount.ToString(), out _))
+                throw new ArgumentException("لا يمكن إضافة حروف في إجمالي السعر.");
+
+            foreach (var item in dto.Items)
+            {
+                if (!decimal.TryParse(item.Price.ToString(), out _))
+                    throw new ArgumentException("لا يمكن إضافة حروف في سعر المنتج.");
+            }
+
             var order = new Order
             {
                 OrderName = dto.OrderName,
@@ -36,8 +48,7 @@ namespace waves_project.Services.OrderRepository
                     ProductId = i.ProductId,
                     Quantity = i.Quantity,
                     Price = i.Price,
-                    SelectedColor = i.SelectedColor,
-
+                    SelectedColor = string.Join(",", i.SelectedColor),
                     SelectedSizes = i.SelectedSizes.Select(size => new OrderItemSize
                     {
                         Size = size
@@ -46,28 +57,56 @@ namespace waves_project.Services.OrderRepository
             };
 
             _context.Orders.Add(order);
+
+            // ✅ العداد هيزيد فقط لو حالة الأوردر 'completed'
+            if (dto.Status.Trim().ToLower() == "completed")
+            {
+                foreach (var item in dto.Items)
+                {
+                    var product = await _context.Products.FindAsync(item.ProductId);
+                    if (product != null)
+                    {
+                        product.SoldCount += item.Quantity;
+                    }
+                }
+            }
+
             await _context.SaveChangesAsync();
             return order;
         }
 
 
+
+
         public async Task<AddOrderDto?> GetOrderByIdAsync(int id)
         {
-            return await _context.Orders
+            var result =  await _context.Orders
+                .Include(x=>x.OrderItems)
+                .ThenInclude(x=>x.Product)
                 .Where(oi => oi.Id == id)
                 .Select(oi => new AddOrderDto
                 {
+                    OrderName = oi.OrderName,
+                    Price = oi.Price,
                     TotalAmount = oi.TotalAmount,
+                    Address = oi.Address,
+                    PhoneNumber = oi.PhoneNumber,
+                    UserId = oi.UserId,
                     Items = oi.OrderItems.Select(x => new OrderItemDto
                     {
+                        Images = x.Product.Images,
                         Price = x.Price,
                         Quantity = x.Quantity,
                         ProductId = x.ProductId,
-                        SelectedColor = x.SelectedColor,
+                        SelectedColor = string.IsNullOrEmpty(x.SelectedColor)
+                            ? new List<string>()
+                            : x.SelectedColor.Split(",", StringSplitOptions.RemoveEmptyEntries).ToList(),
                         SelectedSizes = x.SelectedSizes.Select(s => s.Size).ToList()
                     }).ToList(),
                 })
                 .FirstOrDefaultAsync();
+
+            return result;  
         }
 
 
@@ -77,7 +116,7 @@ namespace waves_project.Services.OrderRepository
                 .Where(o => o.UserId == userId)
                 .Include(o => o.User)
                 .Include(o => o.OrderItems)
-                    .ThenInclude(oi => oi.SelectedSizes) 
+                    .ThenInclude(oi => oi.SelectedSizes)
                 .Select(o => new OrderWithUserDto
                 {
                     OrderId = o.Id,
@@ -90,20 +129,21 @@ namespace waves_project.Services.OrderRepository
                         ProductId = oi.ProductId,
                         Quantity = oi.Quantity,
                         Price = oi.Price,
-                        SelectedColor = oi.SelectedColor,
+                        SelectedColor = string.IsNullOrEmpty(oi.SelectedColor)
+                            ? new List<string>()
+                            : oi.SelectedColor.Split(",", StringSplitOptions.RemoveEmptyEntries).ToList(),
                         SelectedSizes = oi.SelectedSizes.Select(s => s.Size).ToList()
                     }).ToList()
                 })
                 .ToListAsync();
         }
 
-
         public async Task<IEnumerable<OrderWithUserDto>> GetAllOrdersAsync()
         {
             return await _context.Orders
                 .Include(o => o.User)
                 .Include(o => o.OrderItems)
-                    .ThenInclude(oi => oi.SelectedSizes) 
+                    .ThenInclude(oi => oi.SelectedSizes)
                 .Select(o => new OrderWithUserDto
                 {
                     OrderId = o.Id,
@@ -120,7 +160,9 @@ namespace waves_project.Services.OrderRepository
                         ProductId = oi.ProductId,
                         Quantity = oi.Quantity,
                         Price = oi.Price,
-                        SelectedColor = oi.SelectedColor,
+                        SelectedColor = string.IsNullOrEmpty(oi.SelectedColor)
+                            ? new List<string>()
+                            : oi.SelectedColor.Split(",", StringSplitOptions.RemoveEmptyEntries).ToList(),
                         SelectedSizes = oi.SelectedSizes.Select(s => s.Size).ToList()
                     }).ToList()
                 })
@@ -128,22 +170,31 @@ namespace waves_project.Services.OrderRepository
         }
 
 
-
         public async Task<bool> UpdateOrderAsync(int id, UpdateOrderDto updatedOrder)
         {
             var existingOrder = await _context.Orders
                 .Include(o => o.OrderItems)
-                    .ThenInclude(oi => oi.SelectedSizes) 
+                    .ThenInclude(oi => oi.SelectedSizes)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (existingOrder == null)
                 return false;
 
+            // 🔴 التحقق من أن السعر أرقام فقط
+            if (!decimal.TryParse(updatedOrder.TotalAmount.ToString(), out _))
+                throw new ArgumentException("لا يمكن إضافة حروف في إجمالي السعر.");
+
+            foreach (var item in updatedOrder.Items)
+            {
+                if (!decimal.TryParse(item.Price.ToString(), out _))
+                    throw new ArgumentException("لا يمكن إضافة حروف في سعر المنتج.");
+            }
+
             existingOrder.OrderName = updatedOrder.OrderName;
             existingOrder.TotalAmount = updatedOrder.TotalAmount;
             existingOrder.OrderDate = updatedOrder.OrderDate;
             existingOrder.UserId = updatedOrder.UserId;
-
+            existingOrder.Status = updatedOrder.Status;                     
 
             foreach (var item in existingOrder.OrderItems)
             {
@@ -151,13 +202,13 @@ namespace waves_project.Services.OrderRepository
             }
             _context.OrderItems.RemoveRange(existingOrder.OrderItems);
 
-            var newOrderItems = updatedOrder.Items.Select(x => new OrderItem
+            var newOrderItems = updatedOrder.Items.Select(i => new OrderItem
             {
-                Price = x.Price,
-                ProductId = x.ProductId,
-                Quantity = x.Quantity,
-                SelectedColor = x.SelectedColor,
-                SelectedSizes = x.SelectedSizes.Select(size => new OrderItemSize
+                ProductId = i.ProductId,
+                Quantity = i.Quantity,
+                Price = i.Price,
+                SelectedColor = string.Join(",", i.SelectedColor),
+                SelectedSizes = i.SelectedSizes.Select(size => new OrderItemSize
                 {
                     Size = size
                 }).ToList(),
@@ -170,14 +221,20 @@ namespace waves_project.Services.OrderRepository
             return true;
         }
 
+
+
         public async Task<bool> DeleteOrderAsync(int orderId)
         {
             var order = await _context.Orders
                 .Include(o => o.OrderItems)
+                    .ThenInclude(oi => oi.SelectedSizes)
                 .FirstOrDefaultAsync(o => o.Id == orderId);
 
             if (order == null)
                 return false;
+
+            foreach (var item in order.OrderItems)
+                _context.OrderItemSizes.RemoveRange(item.SelectedSizes);
 
             _context.OrderItems.RemoveRange(order.OrderItems);
             _context.Orders.Remove(order);
@@ -185,5 +242,10 @@ namespace waves_project.Services.OrderRepository
             await _context.SaveChangesAsync();
             return true;
         }
+
+
+
+
+
     }
 }

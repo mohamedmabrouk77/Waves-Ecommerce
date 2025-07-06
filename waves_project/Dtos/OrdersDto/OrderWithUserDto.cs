@@ -5,6 +5,7 @@ namespace waves_project.Dtos.OrdersDto
     public class OrderWithUserDto
     {
         public int OrderId { get; set; }
+        
         public double TotalAmount { get; set; }
         public DateTime CreatedAt { get; set; }
         public string Address { get; set; }

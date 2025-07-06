@@ -17,12 +17,10 @@ public class AuthRepository : IAuthRepository
         if (!IsValidPhoneNumber(phone))
             return null;
 
-        var passwordHash = CreatePasswordHash(password); // returns base64 string
-
         var user = new User
         {
             FullName = username,
-            PasswordHash = passwordHash, // ✅ now storing as string
+            PasswordHash = password,
             Email = email,
             Phone = phone,
             Address = address
@@ -36,8 +34,8 @@ public class AuthRepository : IAuthRepository
 
     public User Login(string email, string password)
     {
-        var user = _context.Users.SingleOrDefault(x => x.Email == email);
-        if (user == null || !VerifyPasswordHash(password, user.PasswordHash))
+        var user = _context.Users.SingleOrDefault(x => x.Email == email && x.PasswordHash == password);
+        if (user == null)
             return null;
 
         return user;
@@ -55,21 +53,6 @@ public class AuthRepository : IAuthRepository
         }).ToList();
 
         return result;
-    }
-
-    private string CreatePasswordHash(string password)
-    {
-        using (var sha256 = System.Security.Cryptography.SHA256.Create())
-        {
-            var hashBytes = sha256.ComputeHash(System.Text.Encoding.UTF8.GetBytes(password));
-            return Convert.ToBase64String(hashBytes); // ✅ string hash
-        }
-    }
-
-    private bool VerifyPasswordHash(string password, string storedHash)
-    {
-        var computedHash = CreatePasswordHash(password);
-        return storedHash == computedHash;
     }
 
     private bool IsValidPhoneNumber(string phone)

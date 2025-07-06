@@ -5,17 +5,14 @@
         public int Id { get; set; }
         public string Name { get; set; } = string.Empty;
         public ICollection<ProductSize> Sizes { get; set; } = new List<ProductSize>();
-        public string Color { get; set; } = string.Empty;
+        public List<string> Colors { get; set; } = new();
         public decimal Price { get; set; }
         public string Category { get; set; } = string.Empty;
         public int Quantity { get; set; }
-
-        public string Image1 { get; set; } = string.Empty;
-        public string Image2 { get; set; } = string.Empty;
-        public string Image3 { get; set; } = string.Empty;
+        public List<string> Images { get; set; }
 
         public string StatusProduct { get; set; } = string.Empty;
-
+        public int SoldCount { get; set; } = 0;
 
 
         public ICollection<OrderItem> OrderItems { get; set; }

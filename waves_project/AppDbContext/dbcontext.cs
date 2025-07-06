@@ -28,7 +28,7 @@ namespace waves_project.AppDbContext
         public DbSet<Admin> Admins { get; set; }
         public DbSet<ProductSize> ProductSizes { get; set; }
         public DbSet<OrderItemSize> OrderItemSizes { get; set; }
-
+        public DbSet<Email> Emails { get; set; }
 
     }
 }

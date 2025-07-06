@@ -25,12 +25,11 @@ namespace waves_project.Controllers
             {
                 return Ok(new
                 {
-                    message = "Login Admin successful",
+                    message = "تم تسجيل دخول المشرف بنجاح",
                 });
             }
 
-            return NotFound(new { message = "Invalid username or password" });
+            return NotFound(new { message = "اسم المستخدم أو كلمة المرور غير صحيحة" });
         }
-
     }
 }
