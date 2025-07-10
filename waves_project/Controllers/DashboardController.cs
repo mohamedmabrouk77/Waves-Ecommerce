@@ -22,5 +22,12 @@ namespace waves_project.Controllers
             var stats = _repo.GetDashboardStats();
             return Ok(stats);
         }
+
+        [HttpPost("reset-dashboard")]
+        public IActionResult ResetDashboardStats()
+        {
+            _repo.ResetDashboardStats();
+            return Ok(new { Message = "Dashboard stats have been reset successfully." });
+        }
     }
 }

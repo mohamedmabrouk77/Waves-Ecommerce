@@ -1,8 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using waves_project.AppDbContext;
 using waves_project.Dtos.UsersDto;
 using waves_project.Models;
+using waves_project.Services.AdminRepository;
 
 namespace waves_project.Controllers
 {

@@ -27,5 +27,25 @@ namespace waves_project.Services.AdminRepository
                 TotalTransactions = totalTransactions
             };
         }
+
+
+        public void ResetDashboardStats()
+        {
+            var allOrders = _context.Orders.ToList();
+            _context.Orders.RemoveRange(allOrders);
+
+            var allProducts = _context.Products.ToList();
+            _context.Products.RemoveRange(allProducts);
+
+            var allUsers = _context.Users.ToList();
+            _context.Users.RemoveRange(allUsers);
+
+            var allAdmins = _context.Admins.ToList();
+            _context.Admins.RemoveRange(allAdmins);
+
+            _context.SaveChanges();
+        }
+
+
     }
 }
