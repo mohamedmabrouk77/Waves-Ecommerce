@@ -46,6 +46,14 @@ namespace waves_project.Controllers
             return Ok(productDto);
         }
 
+        [HttpGet("total-quantity/{productId}")]
+        public async Task<IActionResult> GetTotalQuantityForProduct(int productId)
+        {
+            var quantity = await _productRepo.GetTotalQuantityForProductAsync(productId);
+            return Ok(quantity);
+        }
+
+
         [HttpPost("addproduct")]
         public async Task<IActionResult> Create([FromForm]AddProductDto dto)
         {
@@ -91,22 +99,16 @@ namespace waves_project.Controllers
             if (id <= 0)
                 return BadRequest("Invalid Product ID.");
 
-            if (updateProductDto == null)
-                return BadRequest("Product data is required.");
-
-            if (string.IsNullOrWhiteSpace(updateProductDto.Name))
-                return BadRequest("Product name is required.");
-
-            if (updateProductDto.Price <= 0)
-                return BadRequest("Price must be greater than 0.");
-
-            if (updateProductDto.Quantity < 0)
-                return BadRequest("Quantity cannot be negative.");
-
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
             var result = await _productRepo.UpdateProductAsync(id, updateProductDto);
 
             if (!result)
-                return NotFound("Product not found or invalid data.");
+            {
+                return NotFound($"Product with ID {id} not found.");
+            }
 
             return Ok("Product updated successfully.");
         }

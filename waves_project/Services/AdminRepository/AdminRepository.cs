@@ -40,9 +40,6 @@ namespace waves_project.Services.AdminRepository
             var allUsers = _context.Users.ToList();
             _context.Users.RemoveRange(allUsers);
 
-            var allAdmins = _context.Admins.ToList();
-            _context.Admins.RemoveRange(allAdmins);
-
             _context.SaveChanges();
         }
 

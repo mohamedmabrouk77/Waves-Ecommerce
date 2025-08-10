@@ -8,7 +8,6 @@ namespace waves_project.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    ////
     public class OrderController : ControllerBase
     {
         private readonly IOrderRepository _orderRepo;
@@ -43,14 +42,6 @@ namespace waves_project.Controllers
             return order is null ? NotFound() : Ok(order);
         }
 
-        [HttpGet("user/{userId}")]
-        public async Task<IActionResult> GetOrdersByUser(int userId)
-        {
-            var orders = await _orderRepo.GetOrdersByUserAsync(userId);
-            return Ok(orders);
-        }
-
-        // New endpoint: Get all orders
         [HttpGet("GetallOrder")]
         public async Task<IActionResult> GetAllOrders()
         {
@@ -58,7 +49,6 @@ namespace waves_project.Controllers
             return Ok(orders);
         }
 
-        // New endpoint: Update order by id
         [HttpPut("updateorderby{id}")]
         public async Task<IActionResult> UpdateOrder(int id,UpdateOrderDto dto)
         {
@@ -73,7 +63,6 @@ namespace waves_project.Controllers
             });
         }
 
-        // New endpoint: Delete order by id
         [HttpDelete("deleteorderby{id}")]
         public async Task<IActionResult> DeleteOrder(int id)
         {

@@ -16,5 +16,7 @@
 
 
         public ICollection<OrderItem> OrderItems { get; set; }
+        public ICollection<ProductVariant> Variants { get; set; }
+
     }
 }

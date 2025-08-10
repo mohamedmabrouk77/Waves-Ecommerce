@@ -10,7 +10,6 @@ namespace waves_project.Dtos.OrdersDto
         public double TotalAmount { get; set; }
         public string Address { get; set; } = string.Empty;
         public string PhoneNumber { get; set; } = string.Empty;
-        public int UserId { get; set; }
         public string Status { get; set; } = "Pending";
         public List<OrderItemDto> Items { get; set; } = new();
 

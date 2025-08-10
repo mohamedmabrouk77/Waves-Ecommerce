@@ -51,6 +51,27 @@ namespace waves_project.Migrations
                         });
                 });
 
+            modelBuilder.Entity("waves_project.Models.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
             modelBuilder.Entity("waves_project.Models.Email", b =>
                 {
                     b.Property<int>("Id")
@@ -91,17 +112,17 @@ namespace waves_project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("Price")
-                        .HasColumnType("float");
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("TotalAmount")
-                        .HasColumnType("float");
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("UserId")
+                    b.Property<int?>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -230,6 +251,35 @@ namespace waves_project.Migrations
                     b.ToTable("ProductSizes");
                 });
 
+            modelBuilder.Entity("waves_project.Models.ProductVariant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ProductId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Size")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductVariants");
+                });
+
             modelBuilder.Entity("waves_project.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -250,10 +300,6 @@ namespace waves_project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("PasswordHash")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<string>("Phone")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -265,13 +311,9 @@ namespace waves_project.Migrations
 
             modelBuilder.Entity("waves_project.Models.Order", b =>
                 {
-                    b.HasOne("waves_project.Models.User", "User")
+                    b.HasOne("waves_project.Models.User", null)
                         .WithMany("Orders")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
+                        .HasForeignKey("UserId");
                 });
 
             modelBuilder.Entity("waves_project.Models.OrderItem", b =>
@@ -315,6 +357,17 @@ namespace waves_project.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("waves_project.Models.ProductVariant", b =>
+                {
+                    b.HasOne("waves_project.Models.Product", "Product")
+                        .WithMany("Variants")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("waves_project.Models.Order", b =>
                 {
                     b.Navigation("OrderItems");
@@ -330,6 +383,8 @@ namespace waves_project.Migrations
                     b.Navigation("OrderItems");
 
                     b.Navigation("Sizes");
+
+                    b.Navigation("Variants");
                 });
 
             modelBuilder.Entity("waves_project.Models.User", b =>

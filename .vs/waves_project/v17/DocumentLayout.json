@@ -3,116 +3,36 @@
   "WorkspaceRootPath": "C:\\Users\\Habib\\Downloads\\waves_project-main\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\controllers\\dashboardcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\adminrepository\\adminrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\adminrepository\\adminrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\productrepository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\productrepository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\orderrepository\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\orderrepository\\orderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\itemorderdto\\orderitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\itemorderdto\\orderitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\ordersdto\\addorderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\ordersdto\\addorderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\ordersdto\\orderwithuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\ordersdto\\orderwithuserdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\itemorderdto\\orderitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\itemorderdto\\orderitemdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\categoryresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\categoryresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\adminrepository\\iadminrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\adminrepository\\iadminrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\categorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\categorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\productrepository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\productrepository\\productrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\productsdto\\addproductdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\productsdto\\addproductdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\productrepository\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\productrepository\\iproductrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\productsdto\\updateproductdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\productsdto\\updateproductdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\productcategorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\productcategorydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\productsdto\\getproductdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\productsdto\\getproductdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\authrepository\\authrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\authrepository\\authrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\orderrepository\\iorderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\orderrepository\\iorderrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\productsdto\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\productsdto\\productdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\services\\emailrepositorys\\emailrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\services\\emailrepositorys\\emailrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\models\\orderitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\models\\orderitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\ordersdto\\updateorderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\ordersdto\\updateorderdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\dtos\\emaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\dtos\\emaildto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\migrations\\20250703090627_initmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\migrations\\20250703090627_initmigration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|c:\\users\\habib\\downloads\\waves_project-main\\waves_project\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6157267-5ECC-4713-8713-666A7767F768}|waves_project\\waves_project.csproj|solutionrelative:waves_project\\models\\admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -131,100 +51,51 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "DashboardController.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\DashboardController.cs",
-              "RelativeDocumentMoniker": "waves_project\\Controllers\\DashboardController.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\DashboardController.cs",
-              "RelativeToolTip": "waves_project\\Controllers\\DashboardController.cs",
-              "ViewState": "AQIAAA0AAAAAAAAAAAAAwBUAAAAyAAAA",
+              "Title": "ProductRepository.cs",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\ProductRepository\\ProductRepository.cs",
+              "RelativeDocumentMoniker": "waves_project\\Services\\ProductRepository\\ProductRepository.cs",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\ProductRepository\\ProductRepository.cs",
+              "RelativeToolTip": "waves_project\\Services\\ProductRepository\\ProductRepository.cs",
+              "ViewState": "AQIAADEAAAAAAAAAAAAQwAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-08T16:27:45.014Z",
+              "WhenOpened": "2025-07-29T19:51:30.859Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AdminController.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\AdminController.cs",
-              "RelativeDocumentMoniker": "waves_project\\Controllers\\AdminController.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\AdminController.cs",
-              "RelativeToolTip": "waves_project\\Controllers\\AdminController.cs",
-              "ViewState": "AQIAABMAAAAAAAAAAAAkwBwAAAATAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-07T23:49:02.497Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "IAdminRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\AdminRepository\\IAdminRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\AdminRepository\\IAdminRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\AdminRepository\\IAdminRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\AdminRepository\\IAdminRepository.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAcAAAAqAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-07T23:48:48.334Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "AdminRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\AdminRepository\\AdminRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\AdminRepository\\AdminRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\AdminRepository\\AdminRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\AdminRepository\\AdminRepository.cs",
-              "ViewState": "AQIAABsAAAAAAAAAAAAgwCAAAAAJAAAA",
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Program.cs",
+              "RelativeDocumentMoniker": "waves_project\\Program.cs",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Program.cs",
+              "RelativeToolTip": "waves_project\\Program.cs",
+              "ViewState": "AQIAAAMAAAAAAAAAAAAAAAwAAAAxAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-07T23:46:40.168Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-29T18:56:18.039Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "UpdateProductDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\UpdateProductDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\ProductsDto\\UpdateProductDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\UpdateProductDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\ProductsDto\\UpdateProductDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-05T10:42:26.366Z"
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\appsettings.json",
+              "RelativeDocumentMoniker": "waves_project\\appsettings.json",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\appsettings.json",
+              "RelativeToolTip": "waves_project\\appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABEAAAADAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-29T18:55:39.647Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "ProductCategoryDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductCategoryDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\ProductCategoryDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductCategoryDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\ProductCategoryDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAsAAAA",
+              "DocumentIndex": 3,
+              "Title": "AddOrderDto.cs",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
+              "RelativeDocumentMoniker": "waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
+              "RelativeToolTip": "waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T10:16:08.127Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "AuthRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\AuthRepository\\AuthRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\AuthRepository\\AuthRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\AuthRepository\\AuthRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\AuthRepository\\AuthRepository.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAACQAAABlAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T09:51:52.492Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "waves_project\\Controllers\\AuthController.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "waves_project\\Controllers\\AuthController.cs",
-              "ViewState": "AQIAACoAAAAAAAAAAAAYwDEAAAAjAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T09:48:39.387Z"
+              "WhenOpened": "2025-07-29T18:51:06.921Z"
             },
             {
               "$type": "Document",
@@ -234,238 +105,45 @@
               "RelativeDocumentMoniker": "waves_project\\Dtos\\ItemOrderDto\\OrderItemDto.cs",
               "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ItemOrderDto\\OrderItemDto.cs",
               "RelativeToolTip": "waves_project\\Dtos\\ItemOrderDto\\OrderItemDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAuwAgAAABAAAAA",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAApAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T09:35:11.819Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\appsettings.json",
-              "RelativeDocumentMoniker": "waves_project\\appsettings.json",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\appsettings.json",
-              "RelativeToolTip": "waves_project\\appsettings.json",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-07-03T09:06:55.65Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "20250703090627_InitMigration.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Migrations\\20250703090627_InitMigration.cs",
-              "RelativeDocumentMoniker": "waves_project\\Migrations\\20250703090627_InitMigration.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Migrations\\20250703090627_InitMigration.cs",
-              "RelativeToolTip": "waves_project\\Migrations\\20250703090627_InitMigration.cs",
-              "ViewState": "AQIAAAgAAAAAAAAAAAAxwAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T09:06:27.687Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "IOrderRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\OrderRepository\\IOrderRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\OrderRepository\\IOrderRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\OrderRepository\\IOrderRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\OrderRepository\\IOrderRepository.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T09:04:20.086Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "ProductController.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\ProductController.cs",
-              "RelativeDocumentMoniker": "waves_project\\Controllers\\ProductController.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Controllers\\ProductController.cs",
-              "RelativeToolTip": "waves_project\\Controllers\\ProductController.cs",
-              "ViewState": "AQIAABIAAAAAAAAAAAAkwCAAAAAmAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-03T09:00:54.902Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "IProductRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\ProductRepository\\IProductRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\ProductRepository\\IProductRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\ProductRepository\\IProductRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\ProductRepository\\IProductRepository.cs",
-              "ViewState": "AQIAAAgAAAAAAAAAAAAAwBIAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:33:59.607Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "OrderRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\OrderRepository\\OrderRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\OrderRepository\\OrderRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\OrderRepository\\OrderRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\OrderRepository\\OrderRepository.cs",
-              "ViewState": "AQIAAN8AAAAAAAAAAAAowPMAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:25:20.251Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "ProductDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\ProductDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\ProductsDto\\ProductDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\ProductDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\ProductsDto\\ProductDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAA4AAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:23:34.2Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "GetProductDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\GetProductDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\ProductsDto\\GetProductDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\GetProductDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\ProductsDto\\GetProductDto.cs",
-              "ViewState": "AQIAAAcAAAAAAAAAAAAzwAYAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:23:32.321Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "AddProductDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\AddProductDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\ProductsDto\\AddProductDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\ProductsDto\\AddProductDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\ProductsDto\\AddProductDto.cs",
-              "ViewState": "AQIAAAMAAAAAAAAAAAAAAAwAAAApAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:23:30.333Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "UpdateOrderDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\UpdateOrderDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\OrdersDto\\UpdateOrderDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\UpdateOrderDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\OrdersDto\\UpdateOrderDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:23:25.527Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "OrderWithUserDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\OrderWithUserDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\OrdersDto\\OrderWithUserDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\OrderWithUserDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\OrdersDto\\OrderWithUserDto.cs",
-              "ViewState": "AQIAAAUAAAAAAAAAAAAAwBEAAAAgAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:23:15.946Z"
+              "WhenOpened": "2025-07-29T18:49:58.858Z"
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "AddOrderDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\OrdersDto\\AddOrderDto.cs",
-              "ViewState": "AQIAAAoAAAAAAAAAAAAkwA8AAAAgAAAA",
+              "Title": "CategoryResponseDto.cs",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\CategoryResponseDto.cs",
+              "RelativeDocumentMoniker": "waves_project\\Dtos\\CategoryResponseDto.cs",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\CategoryResponseDto.cs",
+              "RelativeToolTip": "waves_project\\Dtos\\CategoryResponseDto.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-02T11:23:12.487Z"
+              "WhenOpened": "2025-07-29T18:49:23.372Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "Product.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\Product.cs",
-              "RelativeDocumentMoniker": "waves_project\\Models\\Product.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\Product.cs",
-              "RelativeToolTip": "waves_project\\Models\\Product.cs",
-              "ViewState": "AQIAAAQAAAAAAAAAAAAzwA8AAAAAAAAA",
+              "DocumentIndex": 6,
+              "Title": "CategoryDto.cs",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\CategoryDto.cs",
+              "RelativeDocumentMoniker": "waves_project\\Dtos\\CategoryDto.cs",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\CategoryDto.cs",
+              "RelativeToolTip": "waves_project\\Dtos\\CategoryDto.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-01T20:46:09.024Z"
+              "WhenOpened": "2025-07-29T18:49:19.438Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "OrderItem.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\OrderItem.cs",
-              "RelativeDocumentMoniker": "waves_project\\Models\\OrderItem.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\OrderItem.cs",
-              "RelativeToolTip": "waves_project\\Models\\OrderItem.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAuwAcAAAApAAAA",
+              "DocumentIndex": 7,
+              "Title": "Admin.cs",
+              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\Admin.cs",
+              "RelativeDocumentMoniker": "waves_project\\Models\\Admin.cs",
+              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\Admin.cs",
+              "RelativeToolTip": "waves_project\\Models\\Admin.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAAAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-01T20:45:59.022Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "Order.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\Order.cs",
-              "RelativeDocumentMoniker": "waves_project\\Models\\Order.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Models\\Order.cs",
-              "RelativeToolTip": "waves_project\\Models\\Order.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAgAAAAvAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-01T20:45:55.597Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ProductRepository.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\ProductRepository\\ProductRepository.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\ProductRepository\\ProductRepository.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\ProductRepository\\ProductRepository.cs",
-              "RelativeToolTip": "waves_project\\Services\\ProductRepository\\ProductRepository.cs",
-              "ViewState": "AQIAACUAAAAAAAAAAAAIwDQAAAA0AAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-01T20:37:03.052Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "EmailDto.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\EmailDto.cs",
-              "RelativeDocumentMoniker": "waves_project\\Dtos\\EmailDto.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Dtos\\EmailDto.cs",
-              "RelativeToolTip": "waves_project\\Dtos\\EmailDto.cs",
-              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAkAAAAFAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-29T14:11:54.133Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "EmailRepo.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\EmailRepositorys\\EmailRepo.cs",
-              "RelativeDocumentMoniker": "waves_project\\Services\\EmailRepositorys\\EmailRepo.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Services\\EmailRepositorys\\EmailRepo.cs",
-              "RelativeToolTip": "waves_project\\Services\\EmailRepositorys\\EmailRepo.cs",
-              "ViewState": "AQIAABQAAAAAAAAAAAAmwB4AAAARAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-29T14:11:45.012Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Program.cs",
-              "RelativeDocumentMoniker": "waves_project\\Program.cs",
-              "ToolTip": "C:\\Users\\Habib\\Downloads\\waves_project-main\\waves_project\\Program.cs",
-              "RelativeToolTip": "waves_project\\Program.cs",
-              "ViewState": "AQIAAFwAAAAAAAAAAAAYwGYAAAAAAAAA",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-06-29T14:09:18.411Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-29T18:46:26.986Z"
             }
           ]
         }

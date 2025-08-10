@@ -17,6 +17,11 @@ namespace waves_project.AppDbContext
                 UserName = "admin",
                 Password = "admin"
             });
+            modelBuilder.Entity<Product>()
+                .HasMany(p => p.Variants)
+                .WithOne(v => v.Product)
+                .HasForeignKey(v => v.ProductId)
+                .OnDelete(DeleteBehavior.Cascade);
             base.OnModelCreating(modelBuilder);
         }
 
@@ -29,6 +34,9 @@ namespace waves_project.AppDbContext
         public DbSet<ProductSize> ProductSizes { get; set; }
         public DbSet<OrderItemSize> OrderItemSizes { get; set; }
         public DbSet<Email> Emails { get; set; }
+        public DbSet<ProductVariant> ProductVariants { get; set; }
+        public DbSet<Category> Categories { get; set; }
+
 
     }
 }

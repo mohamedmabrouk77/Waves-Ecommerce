@@ -7,6 +7,7 @@ using waves_project.Dtos;
 using waves_project.Dtos.ItemOrderDto;
 using waves_project.Dtos.ProductsDto;
 using waves_project.Models;
+using System.Text.Json;
 
 namespace waves_project.Services.ProductRepository
 {
@@ -54,15 +55,14 @@ namespace waves_project.Services.ProductRepository
                 .Where(p => p.StatusProduct.ToLower() == "available")
                 .AsQueryable();
 
-            // مابينج يدعم كل الكلمات المحتملة لكل فئة
             var categoryKeywords = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase)
-    {
-        { "أطفالي", new List<string> { "أطفالي", "اطفالي", "اطفال" } },
-        { "حريمي", new List<string> { "حريمي", "نسائي", "سيدات" } },
-        { "حج وعمره", new List<string> { "حج", "عمره", "حج وعمره" } },
-        { "رجالي", new List<string> { "رجالي" } },
-        { "عبايات", new List<string> { "عبايات", "عبايه", "عباية", "عبايه كاجوال" } }
-    };
+            {
+                { "أطفالي", new List<string> { "أطفالي", "اطفالي", "اطفال" } },
+                { "حريمي", new List<string> { "حريمي", "نسائي", "سيدات" } },
+                { "حج وعمره", new List<string> { "حج", "عمره", "حج وعمره" } },
+                { "رجالي", new List<string> { "رجالي" } },
+                { "عبايات", new List<string> { "عبايات", "عبايه", "عباية", "عبايه كاجوال" } }
+            };
 
             if (!string.IsNullOrWhiteSpace(category))
             {
@@ -72,12 +72,10 @@ namespace waves_project.Services.ProductRepository
                 {
                     var keywords = categoryKeywords[category];
 
-                    // البحث عن أي منتج يحتوي على أي كلمة من الكلمات المفتاحية
                     query = query.Where(p => keywords.Any(k => p.Category.ToLower().Contains(k.ToLower())));
                 }
                 else
                 {
-                    // لو الكاتيجوري مش معروف ➜ رجع ليست فاضية
                     return new List<ProductCategoryDto>();
                 }
             }
@@ -136,63 +134,76 @@ namespace waves_project.Services.ProductRepository
             };
         }
 
-        public async Task AddAsync(AddProductDto dto)
-        {
-            if (!decimal.TryParse(dto.Price.ToString(), out _))
-                throw new ArgumentException("لا يمكن إدخال حروف في السعر.");
-
-            if (!int.TryParse(dto.Quantity.ToString(), out _))
-                throw new ArgumentException("لا يمكن إدخال حروف في الكمية.");
-
-            if (dto.Price <= 0)
-                throw new ArgumentException("السعر يجب أن يكون أكبر من صفر.");
-
-            if (dto.Quantity < 0)
-                throw new ArgumentException("الكمية لا يمكن أن تكون أقل من صفر.");
-
-            if (dto.Category.Trim().ToLower() == "شنطة" && dto.Sizes != null && dto.Sizes.Any())
-                throw new ArgumentException("لا يمكن اختيار مقاسات للشنط.");
-
-            List<string> imageUrl = new List<string>();
-
-            if (dto.Images != null)
+            public async Task AddAsync(AddProductDto dto)
             {
-                foreach (var image in dto.Images)
+                if (string.IsNullOrWhiteSpace(dto.VariantsJson))
+                    throw new ArgumentException("بيانات المتغيرات (Variants) مطلوبة.");
+
+                List<ProductVariantDto> variants;
+                try
                 {
-                    if (image != null)
+                    variants = JsonSerializer.Deserialize<List<ProductVariantDto>>(dto.VariantsJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                }
+                catch (JsonException)
+                {
+                    throw new ArgumentException("تنسيق بيانات المتغيرات (Variants) غير صحيح. يجب أن يكون بصيغة JSON.");
+                }
+
+                if (variants == null || !variants.Any())
+                    throw new ArgumentException("يجب إضافة متغير واحد على الأقل (يحتوي على اللون والكمية).");
+                
+
+                if (dto.Price <= 0)
+                    throw new ArgumentException("السعر يجب أن يكون أكبر من صفر.");
+
+                foreach (var variant in variants)
+                {
+                    if (variant.Quantity < 0)
+                        throw new ArgumentException($"الكمية للمتغير (اللون: {variant.Color}, المقاس: {variant.Size}) لا يمكن أن تكون أقل من صفر.");
+                }
+
+                List<string> imageUrls = new List<string>();
+                if (dto.Images != null)
+                {
+                    foreach (var image in dto.Images)
                     {
                         using var stream = image.OpenReadStream();
-                        var uploadParams = new ImageUploadParams
-                        {
-                            File = new FileDescription(image.FileName, stream),
-                            Folder = "dotnet_upload"
-                        };
-
+                        var uploadParams = new ImageUploadParams { File = new FileDescription(image.FileName, stream), Folder = "dotnet_upload" };
                         var uploadResult = await _cloudinary.UploadAsync(uploadParams);
-
-                        if (uploadResult.StatusCode == System.Net.HttpStatusCode.OK)
-                        {
-                            imageUrl.Add(uploadResult.SecureUrl.ToString());
-                        }
+                        if (uploadResult.StatusCode == System.Net.HttpStatusCode.OK) imageUrls.Add(uploadResult.SecureUrl.ToString());
                     }
                 }
+
+                int totalQuantity = variants.Sum(v => v.Quantity);
+                var uniqueColors = variants.Select(v => v.Color).Distinct().ToList();
+                var uniqueSizes = variants.Where(v => !string.IsNullOrWhiteSpace(v.Size)).Select(v => v.Size!).Distinct().ToList();
+
+                var product = new Product
+                {
+                    Name = dto.Name,
+                    Price = dto.Price,
+                    Category = dto.Category,
+                    Quantity = totalQuantity,
+                    StatusProduct = totalQuantity > 0 ? "Available" : "Out of Stock",
+                    Colors = uniqueColors,
+                    Sizes = uniqueSizes.Select(size => new ProductSize { Size = size }).ToList(),
+                    Images = imageUrls
+                };
+
+                _context.Products.Add(product);
+                await _context.SaveChangesAsync();
+
+                var productVariants = variants.Select(v => new ProductVariant
+                {
+                    ProductId = product.Id,
+                    Color = v.Color,
+                    Size = v.Size,
+                    Quantity = v.Quantity
+                }).ToList();
+
+                _context.ProductVariants.AddRange(productVariants);
+                await _context.SaveChangesAsync();
             }
-
-            var product = new Product
-            {
-                Name = dto.Name,
-                Colors = dto.Colors,
-                Price = dto.Price,
-                Category = dto.Category,
-                Quantity = dto.Quantity,
-                StatusProduct = dto.Quantity > 0 ? "Available" : "Out of Stock",
-                Sizes = dto.Sizes?.Select(size => new ProductSize { Size = size }).ToList(),
-                Images = imageUrl
-            };
-
-            _context.Products.Add(product);
-            await _context.SaveChangesAsync();
-        }
 
         public async Task DeleteAsync(int id)
         {
@@ -210,7 +221,6 @@ namespace waves_project.Services.ProductRepository
                         string publicIdWithExtension = Path.GetFileName(uri.LocalPath);
                         string publicId = Path.GetFileNameWithoutExtension(publicIdWithExtension);
 
-                        // استخدم نفس الفولدر اللي رفعت فيه الصور
                         string fullPublicId = $"dotnet_upload/{publicId}";
 
                         var deletionParams = new DeletionParams(fullPublicId);
@@ -251,7 +261,7 @@ namespace waves_project.Services.ProductRepository
         {
             var products = await _context.Products
                 .Include(p => p.Sizes)
-                .OrderByDescending(p => p.Id) // Get latest by Id
+                .OrderByDescending(p => p.Id) 
                 .Take(5)
                 .Select(p => new GetProductDto
                 {
@@ -273,55 +283,114 @@ namespace waves_project.Services.ProductRepository
 
 
 
-        public async Task<bool> UpdateProductAsync(int productId, UpdateProductDto updateProductDto)
+        public async Task<bool> UpdateProductAsync(int productId, UpdateProductDto dto)
         {
-            var product = await _context.Products.Include(p => p.Sizes).FirstOrDefaultAsync(p => p.Id == productId);
+            var product = await _context.Products
+                .Include(p => p.Variants) 
+                .Include(p => p.Sizes)    
+                .FirstOrDefaultAsync(p => p.Id == productId);
+
             if (product == null)
-                return false;
-
-            // Validation
-            if (string.IsNullOrWhiteSpace(updateProductDto.Name) || updateProductDto.Price <= 0 || updateProductDto.Quantity < 0)
-                return false;
-
-            product.Name = updateProductDto.Name;
-            product.Price = updateProductDto.Price;
-            product.Category = updateProductDto.Category;
-            product.Quantity = updateProductDto.Quantity;
-            product.StatusProduct = updateProductDto.StatusProduct;
-
-            // Update Sizes
-            product.Sizes.Clear();
-            foreach (var size in updateProductDto.Sizes)
             {
-                product.Sizes.Add(new ProductSize { Size = size, ProductId = productId });
+                return false; 
             }
 
-            // Update Colors (just list of strings)
-            product.Colors.Clear();
-            foreach (var color in updateProductDto.Colors)
+            if (string.IsNullOrWhiteSpace(dto.VariantsJson))
+                throw new ArgumentException("بيانات المتغيرات (Variants) مطلوبة للتحديث.");
+
+            List<ProductVariantDto> variants;
+            try
             {
-                product.Colors.Add(color);
+                variants = JsonSerializer.Deserialize<List<ProductVariantDto>>(dto.VariantsJson, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+            }
+            catch (JsonException)
+            {
+                throw new ArgumentException("تنسيق JSON لبيانات المتغيرات (Variants) غير صحيح.");
             }
 
-            // Upload New Images (just list of strings)
-            if (updateProductDto.Images != null && updateProductDto.Images.Count > 0)
-            {
-                product.Images.Clear();
+            if (variants == null || !variants.Any() || variants.Any(v => v.Quantity < 0))
+                throw new ArgumentException("يجب توفير متغير واحد على الأقل، ويجب أن تكون الكمية موجبة.");
 
-                foreach (var image in updateProductDto.Images)
+            if (dto.Images != null && dto.Images.Any())
+            {
+                if (product.Images != null && product.Images.Any())
                 {
+                    foreach (var imageUrl in product.Images)
+                    {
+                        if (!string.IsNullOrEmpty(imageUrl))
+                        {
+                            var uri = new Uri(imageUrl);
+                            string publicId = Path.GetFileNameWithoutExtension(uri.LocalPath);
+                            string fullPublicId = $"dotnet_upload/{publicId}"; // تأكد من أن هذا هو اسم المجلد الصحيح
+                            await _cloudinary.DestroyAsync(new DeletionParams(fullPublicId));
+                        }
+                    }
+                }
+
+                var newImageUrls = new List<string>();
+                foreach (var imageFile in dto.Images)
+                {
+                    using var stream = imageFile.OpenReadStream();
                     var uploadParams = new ImageUploadParams
                     {
-                        File = new FileDescription(image.FileName, image.OpenReadStream())
+                        File = new FileDescription(imageFile.FileName, stream),
+                        Folder = "dotnet_upload"
                     };
                     var uploadResult = await _cloudinary.UploadAsync(uploadParams);
-
-                    product.Images.Add(uploadResult.SecureUrl.ToString());
+                    if (uploadResult.StatusCode == System.Net.HttpStatusCode.OK)
+                    {
+                        newImageUrls.Add(uploadResult.SecureUrl.ToString());
+                    }
                 }
+                product.Images = newImageUrls;
+            }
+
+            if (product.Variants != null && product.Variants.Any())
+            {
+                _context.ProductVariants.RemoveRange(product.Variants);
+            }
+
+            var newVariants = variants.Select(v => new ProductVariant
+            {
+                ProductId = productId,
+                Color = v.Color,
+                Size = v.Size,
+                Quantity = v.Quantity
+            }).ToList();
+            _context.ProductVariants.AddRange(newVariants);
+
+            product.Name = dto.Name;
+            product.Price = dto.Price;
+            product.Category = dto.Category;
+
+            product.Quantity = newVariants.Sum(v => v.Quantity);
+            product.StatusProduct = product.Quantity > 0 ? "Available" : "Out of Stock";
+
+            product.Colors = newVariants.Select(v => v.Color).Distinct().ToList();
+
+            product.Sizes.Clear();
+            var uniqueSizes = newVariants
+                .Where(v => !string.IsNullOrWhiteSpace(v.Size))
+                .Select(v => v.Size!)
+                .Distinct();
+
+            foreach (var size in uniqueSizes)
+            {
+                product.Sizes.Add(new ProductSize { ProductId = productId, Size = size });
             }
 
             await _context.SaveChangesAsync();
+
             return true;
+        }
+
+
+
+        public async Task<int> GetTotalQuantityForProductAsync(int productId)
+        {
+            return await _context.ProductVariants
+                .Where(v => v.ProductId == productId)
+                .SumAsync(v => v.Quantity);
         }
 
     }
