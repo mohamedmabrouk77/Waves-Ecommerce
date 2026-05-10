@@ -56,4 +56,4 @@ The system is designed to be easily integrated with any frontend (Web or Mobile)
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/waves.git
+git clone https://github.com/mohamedmabrouk77/waves.git
